@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Hassan | AI Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0b1120;
+            color: #f1f5f9;
+            line-height: 1.7;
+        }
+
+        header {
+            background-color: #111c30;
+            padding: 25px 7%;
+            border-bottom: 1px solid #334155;
+        }
+
+        header h1 {
+            color: #64d8bd;
+            font-size: 30px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        nav {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #64d8bd;
+            color: #0b1120;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 20px;
+            min-height: 70vh;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .card {
+            background-color: #172338;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .hero {
+            padding: 40px;
+        }
+
+        .hero h2 {
+            color: #64d8bd;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #64d8bd;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #f8fafc;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 14px;
+            color: #cbd5e1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grid .card {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            border-left: 4px solid #64d8bd;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #64d8bd;
+            color: #0b1120;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #a7f3d0;
+        }
+
+        .btn-secondary {
+            background-color: #334155;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            margin: 30px 0 20px;
+        }
+
+        .project-card {
+            background-color: #172338;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .project-card h3 {
+            color: #64d8bd;
+        }
+
+        .project-card a {
+            color: #64d8bd;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background-color: #244641;
+            color: #a7f3d0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .outcome {
+            background-color: #233249;
+            border-left: 3px solid #64d8bd;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .filter-btn {
+            background-color: #243348;
+            color: white;
+            padding: 9px 16px;
+            border: 1px solid #475569;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.selected {
+            background-color: #64d8bd;
+            color: #0b1120;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            background-color: #0f1b2d;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            color: white;
+            font-size: 15px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: 2px solid #64d8bd;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .resume-section {
+            border-top: 1px solid #334155;
+            padding-top: 18px;
+            margin-top: 20px;
+        }
+
+        .resume-section h3 {
+            color: #64d8bd;
+        }
+
+        .contact-email {
+            color: #64d8bd;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #message-status {
+            color: #64d8bd;
+            margin-top: 12px;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #111c30;
+            border-top: 1px solid #334155;
+            padding: 25px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .hero h2 {
+                font-size: 25px;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            nav {
+                gap: 5px;
+            }
+
+            nav a {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+        }
+
+        @media print {
+            header,
+            footer,
+            .no-print {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .page {
+                display: none !important;
+            }
+
+            #resume {
+                display: block !important;
+            }
+
+            .card {
+                background: white;
+                color: black;
+                border: none;
+            }
+
+            h2, h3, p, li {
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>M. HASSAN</h1>
+        <p>
+            BS Artificial Intelligence | 2nd Semester |
+            UET Lahore
+        </p>
+
+        <nav>
+            <a href="#home" class="nav-link active"
+               onclick="showPage('home')">Home</a>
+
+            <a href="#resume" class="nav-link"
+               onclick="showPage('resume')">Resume</a>
+
+            <a href="#projects" class="nav-link"
+               onclick="showPage('projects')">Projects</a>
+
+            <a href="#awards" class="nav-link"
+               onclick="showPage('awards')">Awards</a>
+
+            <a href="#contact" class="nav-link"
+               onclick="showPage('contact')">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+
+            <div class="card hero">
+                <h2>Welcome to My Portfolio</h2>
+
+                <p>
+                    Hi! My name is M. Hassan.
+                    I am studying BS Artificial Intelligence
+                    at the University of Engineering and
+                    Technology (UET), Lahore.
+                </p>
+
+                <p>
+                    I enjoy learning programming, mathematics,
+                    and new technologies.
+                    I want to become a skilled AI developer.
+                </p>
+
+                <button class="btn"
+                    onclick="showPage('projects')">
+                    View My Projects
+                </button>
+
+                <button class="btn btn-secondary"
+                    onclick="showPage('resume')">
+                    My Resume
+                </button>
+
+                <a class="btn btn-secondary"
+                   href="mailto:m.hassan.sgi@gmail.com">
+                    Email Me
+                </a>
+            </div>
+
+            <div class="grid">
+
+                <div class="card highlight">
+                    <h3>What I Am Learning</h3>
+
+                    <ul>
+                        <li>C++ Programming</li>
+                        <li>Object-Oriented Programming</li>
+                        <li>Python Programming</li>
+                        <li>Calculus</li>
+                        <li>Linear Algebra</li>
+                        <li>Physics</li>
+                        <li>HTML, CSS, and JavaScript</li>
+                    </ul>
+                </div>
+
+                <div class="card highlight">
+                    <h3>My Future Goal</h3>
+
+                    <p>
+                        My goal is to become a good
+                        Artificial Intelligence developer.
+                    </p>
+
+                    <p>
+                        I want to improve my coding skills,
+                        learn machine learning, and work
+                        on useful software projects.
+                    </p>
+
+                    <p>
+                        I am also interested in internships
+                        and learning from experienced developers.
+                    </p>
+                </div>
+
+            </div>
+
+            <h2 class="section-title">Featured Projects</h2>
+
+            <div class="grid">
+
+                <div class="project-card">
+                    <span class="project-tag">C++</span>
+
+                    <h3>Student Grade Calculator</h3>
+
+                    <p>
+                        A C++ program that helps calculate
+                        student grades and GPA.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Python</span>
+
+                    <h3>Physics Simulator</h3>
+
+                    <p>
+                        A Python program that shows
+                        how waves and pendulums move.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESUME PAGE -->
+        <section id="resume" class="page">
+
+            <h2>My Resume</h2>
+
+            <p class="no-print">
+                Here you can see my education,
+                skills, and projects.
+            </p>
+
+            <button class="btn no-print"
+                    onclick="window.print()">
+                Print / Save as PDF
+            </button>
+
+            <div class="card">
+
+                <h2>M.HASSAN</h2>
+
+                <p>
+                    BS Artificial Intelligence
+                    <br>
+                    University of Engineering and
+                    Technology, Lahore
+                </p>
+
+                <p>
+                    Email:
+                    m.hassan.sgi@gmail.com
+                    <br>
+                    Location: Lahore, Pakistan
+                </p>
+
+                <div class="resume-section">
+
+                    <h3>Education</h3>
+
+                    <p>
+                        <strong>
+                            University of Engineering
+                            and Technology (UET), Lahore
+                        </strong>
+                    </p>
+
+                    <p>
+                        BS Artificial Intelligence
+                        <br>
+                        Currently in 2nd Semester
+                    </p>
+
+                    <p>
+                        Main Subjects:
+                        Programming, Calculus,
+                        Linear Algebra, Physics,
+                        and Technical Writing.
+                    </p>
+
+                </div>
+
+                <div class="resume-section">
+
+                    <h3>Technical Skills</h3>
+
+                    <ul>
+                        <li>C and C++</li>
+                        <li>Python</li>
+                        <li>HTML and CSS</li>
+                        <li>JavaScript</li>
+                        <li>SQL and MySQL</li>
+                        <li>Object-Oriented Programming</li>
+                        <li>Problem Solving</li>
+                    </ul>
+
+                </div>
+
+                <div class="resume-section">
+
+                    <h3>My Projects</h3>
+
+                    <p>
+                        <strong>
+                            Student Grade Calculator
+                        </strong>
+                        <br>
+                        A C++ program to calculate grades
+                        and semester GPA.
+                    </p>
+
+                    <p>
+                        <strong>
+                            Physics Wave Simulator
+                        </strong>
+                        <br>
+                        A Python program to understand
+                        wave motion.
+                    </p>
+
+                    <p>
+                        <strong>
+                            Matrix Solver
+                        </strong>
+                        <br>
+                        A program that solves
+                        matrix problems.
+                    </p>
+
+                </div>
+
+                <div class="resume-section">
+
+                    <h3>My Goal</h3>
+
+                    <p>
+                        I want to improve my skills in
+                        programming, AI, and software
+                        development.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS PAGE -->
+        <section id="projects" class="page">
+
+            <h2>My Projects</h2>
+
+            <p>
+                These are some programming and
+                mathematics projects.
+            </p>
+
+            <button class="btn"
+                    onclick="toggleProjectForm()">
+                + Add New Project
+            </button>
+
+            <!-- ADD PROJECT FORM -->
+            <div id="projectForm" class="card hidden">
+
+                <h3>Add Your Project</h3>
+
+                <form id="addProjectForm">
+
+                    <label for="projectTitle">
+                        Project Name
+                    </label>
+
+                    <input type="text"
+                           id="projectTitle"
+                           placeholder="Enter project name"
+                           required>
+
+                    <label for="projectCategory">
+                        Project Type
+                    </label>
+
+                    <select id="projectCategory">
+                        <option value="C++">C++</option>
+                        <option value="Python">Python</option>
+                        <option value="Math">Math</option>
+                    </select>
+
+                    <label for="projectTools">
+                        Tools Used
+                    </label>
+
+                    <input type="text"
+                           id="projectTools"
+                           placeholder="C++, Python, etc."
+                           required>
+
+                    <label for="projectDescription">
+                        Project Description
+                    </label>
+
+                    <textarea id="projectDescription"
+                              rows="4"
+                              placeholder="Write about your project"
+                              required></textarea>
+
+                    <label for="projectLink">
+                        Project Link (Optional)
+                    </label>
+
+                    <input type="url"
+                           id="projectLink"
+                           placeholder="https://github.com/...">
+
+                    <button type="submit" class="btn">
+                        Save Project
+                    </button>
+
+                </form>
+
+                <p>
+                    Note: New projects are saved only
+                    in your browser.
+                </p>
+
+            </div>
+
+            <!-- PROJECT FILTERS -->
+            <div class="filters">
+
+                <button class="filter-btn selected"
+                        onclick="filterProjects('All', this)">
+                    All
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterProjects('C++', this)">
+                    C++
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterProjects('Python', this)">
+                    Python
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterProjects('Math', this)">
+                    Math
+                </button>
+
+            </div>
+
+            <!-- PROJECT LIST -->
+            <div id="projectList" class="grid"></div>
+
+        </section>
+
+
+        <!-- AWARDS PAGE -->
+        <section id="awards" class="page">
+
+            <h2>Awards and Achievements</h2>
+
+            <p>
+                Here is some information about
+                my education and activities.
+            </p>
+
+            <div class="grid">
+
+                <div class="card highlight">
+
+                    <h3>Academic Achievements</h3>
+
+                    <ul>
+                        <li>
+                            Studying BS Artificial
+                            Intelligence at UET Lahore.
+                        </li>
+
+                        <li>
+                            Learning C++ and Python.
+                        </li>
+
+                        <li>
+                            Studying mathematics
+                            and physics.
+                        </li>
+
+                        <li>
+                            Improving problem-solving
+                            skills.
+                        </li>
+                    </ul>
+
+                </div>
+
+                <div class="card highlight">
+
+                    <h3>Certificates and References</h3>
+
+                    <p>
+                        I plan to add my certificates,
+                        awards, and achievements here.
+                    </p>
+
+                    <p>
+                        Academic references can be
+                        requested through email.
+                    </p>
+
+                    <p>
+                        Email:
+                        <a class="contact-email"
+                           href="mailto:m.hassan.sgi@gmail.com">
+                            m.hassan.sgi@gmail.com
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT PAGE -->
+        <section id="contact" class="page">
+
+            <h2>Contact Me</h2>
+
+            <p>
+                You can contact me for internships,
+                projects, or questions.
+            </p>
+
+            <div class="grid">
+
+                <div class="card highlight">
+
+                    <h3>My Contact Information</h3>
+
+                    <p>
+                        <strong>Name:</strong>
+                        M. Hassan
+                    </p>
+
+                    <p>
+                        <strong>University:</strong>
+                        UET Lahore
+                    </p>
+
+                    <p>
+                        <strong>Degree:</strong>
+                        BS Artificial Intelligence
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                    </p>
+
+                    <a class="contact-email"
+                       href="mailto:m.hassan.sgi@gmail.com">
+                        m.hassan.sgi@gmail.com
+                    </a>
+
+                    <br><br>
+
+                    <button class="btn"
+                            onclick="copyEmail()">
+                        Copy Email
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Send Me a Message</h3>
+
+                    <form id="contactForm">
+
+                        <label for="senderName">
+                            Your Name
+                        </label>
+
+                        <input type="text"
+                               id="senderName"
+                               placeholder="Enter your name"
+                               required>
+
+                        <label for="senderEmail">
+                            Your Email
+                        </label>
+
+                        <input type="email"
+                               id="senderEmail"
+                               placeholder="Enter your email"
+                               required>
+
+                        <label for="senderSubject">
+                            Subject
+                        </label>
+
+                        <input type="text"
+                               id="senderSubject"
+                               placeholder="Message subject">
+
+                        <label for="senderMessage">
+                            Your Message
+                        </label>
+
+                        <textarea id="senderMessage"
+                                  rows="5"
+                                  placeholder="Write your message"
+                                  required></textarea>
+
+                        <button type="submit" class="btn">
+                            Open Email App
+                        </button>
+
+                    </form>
+
+                    <p id="message-status"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            &copy; 2026 M. Hassan |
+            BS Artificial Intelligence |
+            UET Lahore
+        </p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // PAGE NAVIGATION
+
+        function showPage(pageName) {
+
+            const pages = document.querySelectorAll(".page");
+
+            pages.forEach(function(page) {
+                page.classList.remove("active");
+            });
+
+            const selectedPage =
+                document.getElementById(pageName);
+
+            if (selectedPage) {
+                selectedPage.classList.add("active");
+            }
+
+            const links =
+                document.querySelectorAll(".nav-link");
+
+            links.forEach(function(link) {
+                link.classList.remove("active");
+
+                if (link.getAttribute("href") ===
+                    "#" + pageName) {
+
+                    link.classList.add("active");
+                }
+            });
+
+            history.replaceState(null, "", "#" + pageName);
+
+            window.scrollTo(0, 0);
+        }
+
+
+        // DEFAULT PROJECTS
+
+        const defaultProjects = [
+
+            {
+                title: "Student Grade Calculator",
+                category: "C++",
+                tools: "C++, OOP, File Handling",
+                description:
+                    "A program that calculates student grades and GPA.",
+                link: ""
+            },
+
+            {
+                title: "Physics Wave Simulator",
+                category: "Python",
+                tools: "Python, NumPy, Matplotlib",
+                description:
+                    "A program that shows how waves move.",
+                link: ""
+            },
+
+            {
+                title: "Matrix Problem Solver",
+                category: "Math",
+                tools: "Python, Linear Algebra",
+                description:
+                    "A program that solves matrix problems.",
+                link: ""
+            }
+
+        ];
+
+
+        // LOAD SAVED PROJECTS
+
+        let projects;
+
+        try {
+            const savedProjects =
+                localStorage.getItem("myPortfolioProjects");
+
+            projects = savedProjects
+                ? JSON.parse(savedProjects)
+                : defaultProjects;
+
+            if (!Array.isArray(projects)) {
+                projects = defaultProjects;
+            }
+
+        } catch (error) {
+            projects = defaultProjects;
+        }
+
+
+        // ESCAPE HTML
+
+        function escapeHTML(text) {
+
+            const div = document.createElement("div");
+
+            div.textContent = String(text || "");
+
+            return div.innerHTML;
+        }
+
+
+        // CHECK SAFE LINKS
+
+        function safeURL(link) {
+
+            try {
+                const url = new URL(link);
+
+                if (url.protocol === "https:" ||
+                    url.protocol === "http:") {
+
+                    return url.href;
+                }
+
+            } catch (error) {
+                return "";
+            }
+
+            return "";
+        }
+
+
+        // DISPLAY PROJECTS
+
+        function displayProjects(category = "All") {
+
+            const projectList =
+                document.getElementById("projectList");
+
+            projectList.innerHTML = "";
+
+            const filteredProjects = projects.filter(
+                function(project) {
+
+                    return category === "All" ||
+                           project.category === category;
+                }
+            );
+
+            if (filteredProjects.length === 0) {
+
+                projectList.innerHTML =
+                    "<p>No projects found.</p>";
+
+                return;
+            }
+
+            filteredProjects.forEach(function(project) {
+
+                const card = document.createElement("div");
+
+                card.className = "project-card";
+
+                const link = safeURL(project.link);
+
+                card.innerHTML = `
+                    <span class="project-tag">
+                        ${escapeHTML(project.category)}
+                    </span>
+
+                    <h3>
+                        ${escapeHTML(project.title)}
+                    </h3>
+
+                    <p>
+                        ${escapeHTML(project.description)}
+                    </p>
+
+                    <div class="outcome">
+                        <strong>Tools:</strong>
+                        ${escapeHTML(project.tools)}
+                    </div>
+
+                    ${
+                        link
+                        ? `<p style="margin-top:15px">
+                            <a href="${escapeHTML(link)}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                View Project
+                            </a>
+                           </p>`
+                        : ""
+                    }
+                `;
+
+                projectList.appendChild(card);
+            });
+        }
+
+
+        // FILTER PROJECTS
+
+        function filterProjects(category, button) {
+
+            const buttons =
+                document.querySelectorAll(".filter-btn");
+
+            buttons.forEach(function(btn) {
+                btn.classList.remove("selected");
+            });
+
+            button.classList.add("selected");
+
+            displayProjects(category);
+        }
+
+
+        // SHOW OR HIDE PROJECT FORM
+
+        function toggleProjectForm() {
+
+            const form =
+                document.getElementById("projectForm");
+
+            form.classList.toggle("hidden");
+        }
+
+
+        // ADD NEW PROJECT
+
+        document.getElementById("addProjectForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const title =
+                    document.getElementById("projectTitle").value.trim();
+
+                const category =
+                    document.getElementById("projectCategory").value;
+
+                const tools =
+                    document.getElementById("projectTools").value.trim();
+
+                const description =
+                    document.getElementById("projectDescription").value.trim();
+
+                const link =
+                    document.getElementById("projectLink").value.trim();
+
+                if (link && !safeURL(link)) {
+                    alert("Please enter a valid project link.");
+                    return;
+                }
+
+                const newProject = {
+                    title: title,
+                    category: category,
+                    tools: tools,
+                    description: description,
+                    link: link
+                };
+
+                projects.unshift(newProject);
+
+                try {
+                    localStorage.setItem(
+                        "myPortfolioProjects",
+                        JSON.stringify(projects)
+                    );
+                } catch (error) {
+                    console.log("Storage is unavailable.");
+                }
+
+                displayProjects();
+
+                document.querySelectorAll(".filter-btn")
+                    .forEach(function(button, index) {
+                        button.classList.toggle(
+                            "selected",
+                            index === 0
+                        );
+                    });
+
+                document.getElementById("addProjectForm").reset();
+
+                toggleProjectForm();
+
+                alert("Project added successfully!");
+            });
+
+
+        // COPY EMAIL
+
+        async function copyEmail() {
+
+            const email = "m.hassan.sgi@gmail.com";
+
+            try {
+
+                await navigator.clipboard.writeText(email);
+
+                alert("Email copied!");
+
+            } catch (error) {
+
+                alert("Please copy: " + email);
+            }
+        }
+
+
+        // CONTACT FORM
+
+        document.getElementById("contactForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const name =
+                    document.getElementById("senderName").value.trim();
+
+                const email =
+                    document.getElementById("senderEmail").value.trim();
+
+                const subject =
+                    document.getElementById("senderSubject").value.trim();
+
+                const message =
+                    document.getElementById("senderMessage").value.trim();
+
+                const emailSubject =
+                    encodeURIComponent(subject || "Portfolio Message");
+
+                const emailBody = encodeURIComponent(
+                    "Name: " + name +
+                    "\nEmail: " + email +
+                    "\n\nMessage:\n" + message
+                );
+
+                const mailtoLink =
+                    "mailto:m.hassan.sgi@gmail.com" +
+                    "?subject=" + emailSubject +
+                    "&body=" + emailBody;
+
+                document.getElementById("message-status")
+                    .textContent =
+                    "Your email app should open. Please press Send there.";
+
+                window.location.href = mailtoLink;
+            });
+
+
+        // START WEBSITE
+
+        displayProjects();
+
+        const initialPage = window.location.hash.substring(1);
+
+        const validPages = [
+            "home",
+            "resume",
+            "projects",
+            "awards",
+            "contact"
+        ];
+
+        if (validPages.includes(initialPage)) {
+            showPage(initialPage);
+        } else {
+            showPage("home");
+        }
+
+        window.addEventListener("hashchange", function() {
+
+            const page = window.location.hash.substring(1);
+
+            if (validPages.includes(page)) {
+                showPage(page);
+            }
+        });
+
+    </script>
+
+</body>
+</html>
