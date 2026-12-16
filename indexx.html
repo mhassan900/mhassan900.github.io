@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M. Hassan — BS Artificial Intelligence (2nd Semester) E-Portfolio at University of Engineering and Technology (UET), Lahore." />
+  <title>M. HASSAN | E-Portfolio — BSAI, UET Lahore</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cream: {
+              50: '#faf8f5',
+              100: '#f5f2eb',
+              200: '#ebe6dc',
+              300: '#dcd6c8',
+            },
+            navy: {
+              800: '#1d303d',
+              900: '#14222b',
+              950: '#0d171d',
+            },
+            gold: {
+              500: '#d4942a',
+              600: '#b57b1c',
+              700: '#9e6b14',
+            },
+            slateMuted: '#4b5a63',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Print-friendly styles so 'Print / Save as PDF' on Résumé outputs a clean CV */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #14222b !important;
+      }
+      .print-clean {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .page-view {
+        display: none !important;
+      }
+      #view-resume {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream-100 text-navy-900 font-sans antialiased min-h-screen flex flex-col selection:bg-navy-900 selection:text-white">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Site Header: Name at Top, Internal Links Directly Underneath -->
+  <header class="bg-white border-b border-cream-300 pt-7 pb-5 no-print">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wider text-navy-900">
+            <a href="#home" onclick="navigateTo('home'); return false;" class="hover:opacity-90 transition">M. HASSAN</a>
+          </h1>
+          <p class="text-sm sm:text-[0.95rem] text-slateMuted mt-1">
+            BS Artificial Intelligence (2nd Semester) &bull; University of Engineering and Technology (UET), Lahore
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 self-start sm:self-auto px-2.5 py-1 rounded text-xs font-mono font-medium bg-cream-100 text-gold-700 border border-cream-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+          Employer-Curated Portfolio
+        </span>
+      </div>
+
+      <!-- Internal Navigation Directly Under Name (Following Slide Illustrative Layout) -->
+      <nav aria-label="Primary Navigation" class="mt-4 pt-3.5 border-t border-cream-200 flex flex-wrap items-center gap-y-2 gap-x-2.5 sm:gap-x-3 text-sm sm:text-[0.96rem] font-semibold">
+        <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" class="nav-link px-2.5 py-1 rounded transition">Home</a>
+        <span class="text-gold-500 font-bold select-none">&middot;</span>
+        <a href="#resume" data-nav="resume" onclick="navigateTo('resume'); return false;" class="nav-link px-2.5 py-1 rounded transition">R&eacute;sum&eacute;</a>
+        <span class="text-gold-500 font-bold select-none">&middot;</span>
+        <a href="#work-samples" data-nav="work-samples" onclick="navigateTo('work-samples'); return false;" class="nav-link px-2.5 py-1 rounded transition">Work Samples</a>
+        <span class="text-gold-500 font-bold select-none">&middot;</span>
+        <a href="#awards" data-nav="awards" onclick="navigateTo('awards'); return false;" class="nav-link px-2.5 py-1 rounded transition">Awards</a>
+        <span class="text-gold-500 font-bold select-none">&middot;</span>
+        <a href="#contact" data-nav="contact" onclick="navigateTo('contact'); return false;" class="nav-link px-2.5 py-1 rounded transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Multi-Page Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 py-8 sm:py-10">
+
+    <!-- =========================================================
+         PAGE 1: HOME
+         ========================================================= -->
+    <section id="view-home" class="page-view space-y-6">
+      <!-- Hero Card -->
+      <div class="bg-white border border-cream-300 rounded-md p-6 sm:p-8 shadow-sm">
+        <span class="inline-block text-xs font-bold tracking-widest uppercase text-gold-700 mb-2">
+          E-PORTFOLIO &bull; ARTIFICIAL INTELLIGENCE
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 leading-snug mb-3">
+          Building Mathematical &amp; Computational Foundations for Intelligent Systems
+        </h2>
+        <p class="text-slateMuted text-base sm:text-[1.05rem] leading-relaxed mb-6">
+          I am a second-semester <strong class="text-navy-900">Bachelor of Science in Artificial Intelligence (BSAI)</strong> undergraduate at the
+          <strong class="text-navy-900">University of Engineering and Technology (UET), Lahore</strong>. My academic focus bridges object-oriented software development,
+          scientific computing, and the mathematical foundations of machine learning.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="navigateTo('work-samples')" class="px-5 py-2.5 rounded-md bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition cursor-pointer">
+            Explore Work Samples
+          </button>
+          <button onclick="navigateTo('resume')" class="px-5 py-2.5 rounded-md bg-cream-200 hover:bg-cream-300 text-navy-900 border border-cream-300 text-sm font-semibold transition cursor-pointer">
+            View R&eacute;sum&eacute;
+          </button>
+          <a href="mailto:m.hassan.sgi@gmail.com?subject=Internship%20or%20Project%20Inquiry" class="px-5 py-2.5 rounded-md bg-transparent hover:bg-cream-100 text-navy-900 border border-navy-900 text-sm font-semibold transition">
+            Email Me
+          </a>
+        </div>
+      </div>
+
+      <!-- Two-Column Academic Focus & Career Objective -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white border border-cream-300 border-l-4 border-l-gold-500 rounded-md p-6">
+          <h3 class="text-lg font-bold text-navy-900 mb-3">Core Academic Focus</h3>
+          <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-[0.95rem] text-navy-900">
+            <li><strong>Programming &amp; Software Design:</strong> C++ (OOP, Structures, Destructors, STL) and Python scripting.</li>
+            <li><strong>Mathematics for AI:</strong> Multivariable Calculus, Linear Algebra, and analytical problem solving.</li>
+            <li><strong>Applied Physics &amp; Hardware:</strong> Wave mechanics, thermodynamics, and semiconductor fundamentals.</li>
+            <li><strong>Technical Communication:</strong> Audience-centered documentation and structured engineering reports.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border border-cream-300 border-l-4 border-l-gold-500 rounded-md p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-lg font-bold text-navy-900 mb-3">Career &amp; Research Objective</h3>
+            <p class="text-sm sm:text-[0.95rem] text-navy-900 leading-relaxed">
+              Seeking summer internships, undergraduate research assistantships, and collaborative AI/software engineering projects where strong
+              analytical rigor, clean C++/Python implementation, and continuous learning add measurable value.
+            </p>
+          </div>
+          <p class="text-xs sm:text-sm text-slateMuted pt-3 border-t border-cream-200">
+            All public links and materials on this portfolio are curated specifically for recruiters, faculty, and technical collaborators.
+          </p>
+        </div>
+      </div>
+
+      <!-- Featured Work Samples Preview -->
+      <div class="pt-2 space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <h3 class="text-xl font-bold text-navy-900">Featured Work Samples</h3>
+          <button onclick="navigateTo('work-samples')" class="text-sm font-semibold text-navy-900 hover:text-gold-700 underline underline-offset-4 cursor-pointer">
+            View all samples &rarr;
+          </button>
+        </div>
+        <div id="home-featured-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Dynamically populated from state -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: RÉSUMÉ
+         ========================================================= -->
+    <section id="view-resume" class="page-view hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Curriculum Vitae / R&eacute;sum&eacute;</h2>
+          <p class="text-sm text-slateMuted">Formatted for prospective employers and academic supervisors. Private home address and phone omitted for security.</p>
+        </div>
+        <button onclick="printResume()" class="self-start sm:self-auto px-5 py-2.5 rounded-md bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition cursor-pointer">
+          Print / Save as PDF
+        </button>
+      </div>
+
+      <div class="bg-white border border-cream-300 rounded-md p-6 sm:p-9 print-clean space-y-6">
+        <!-- CV Header -->
+        <div class="border-b-2 border-gold-500 pb-4">
+          <h3 class="text-2xl font-extrabold tracking-wide text-navy-900">M. HASSAN</h3>
+          <p class="text-sm sm:text-base font-medium text-navy-800 mt-1">BS Artificial Intelligence (2nd Semester) &bull; University of Engineering and Technology (UET), Lahore</p>
+          <p class="text-sm text-slateMuted mt-1">
+            Email: <a href="mailto:m.hassan.sgi@gmail.com" class="text-navy-900 font-semibold underline">m.hassan.sgi@gmail.com</a> &bull; Location: Lahore, Pakistan
+          </p>
+        </div>
+
+        <!-- Education -->
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-700 border-b border-cream-300 pb-1">Education</h4>
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline gap-2">
+              <strong class="text-navy-900 text-base">University of Engineering and Technology (UET), Lahore</strong>
+              <span class="text-sm font-mono text-slateMuted">2026 &ndash; Present</span>
+            </div>
+            <p class="text-sm font-medium text-navy-900">Bachelor of Science in Artificial Intelligence (BSAI) &mdash; Currently in 2nd Semester</p>
+            <p class="text-sm text-slateMuted mt-1">
+              <strong>Relevant Coursework:</strong> Object-Oriented Programming (C++), Multivariable Calculus, Linear Algebra, Applied Physics, Technical &amp; Business Writing.
+            </p>
+          </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-700 border-b border-cream-300 pb-1">Technical Skills</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-navy-900">
+            <li><strong>Languages:</strong> C++, Python, SQL, PHP, HTML5, CSS3, JavaScript</li>
+            <li><strong>Libraries &amp; Tools:</strong> NumPy, Matplotlib, MySQL, Apache (XAMPP), Git, Linux/CLI</li>
+            <li><strong>Core Competencies:</strong> Object-Oriented Design, Mathematical Modeling, Technical Documentation, Analytical Problem Solving</li>
+          </ul>
+        </div>
+
+        <!-- Academic & Technical Projects -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-700 border-b border-cream-300 pb-1">Academic &amp; Technical Projects</h4>
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline gap-2">
+              <strong class="text-navy-900 text-sm sm:text-base">Object-Oriented University Course &amp; Grade Engine (C++)</strong>
+              <span class="text-xs font-mono text-slateMuted">2026</span>
+            </div>
+            <p class="text-sm text-navy-800 mt-0.5">
+              Engineered a structured C++ application utilizing classes, destructors, enumerations, and file storage to automate semester GPA tracking.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline gap-2">
+              <strong class="text-navy-900 text-sm sm:text-base">Acoustic Wave &amp; Harmonic Motion Simulator (Python)</strong>
+              <span class="text-xs font-mono text-slateMuted">2026</span>
+            </div>
+            <p class="text-sm text-navy-800 mt-0.5">
+              Modeled wave propagation and simple pendulum kinematics using NumPy and Matplotlib to validate theoretical physics derivations.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline gap-2">
+              <strong class="text-navy-900 text-sm sm:text-base">Linear Algebra Matrix &amp; Eigenvalue Solver (Python)</strong>
+              <span class="text-xs font-mono text-slateMuted">2026</span>
+            </div>
+            <p class="text-sm text-navy-800 mt-0.5">
+              Implemented Gaussian elimination, matrix transformations, and vector projection routines from scratch for AI mathematical modeling.
+            </p>
+          </div>
+        </div>
+
+        <!-- Public Profiles & Verification -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-700 border-b border-cream-300 pb-1">Public Profiles &amp; Verification</h4>
+          <p class="text-xs sm:text-sm text-slateMuted">Public profiles are regularly audited for employer-ready accuracy:</p>
+          <ul class="list-disc pl-5 space-y-1 text-sm text-navy-900">
+            <li><strong>Email:</strong> <a href="mailto:m.hassan.sgi@gmail.com" class="underline font-medium">m.hassan.sgi@gmail.com</a></li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/mhassan-ai" target="_blank" rel="noopener noreferrer" class="underline font-medium">github.com/mhassan-ai</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/mhassan-ai" target="_blank" rel="noopener noreferrer" class="underline font-medium">linkedin.com/in/mhassan-ai</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: WORK SAMPLES
+         ========================================================= -->
+    <section id="view-work-samples" class="page-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Work Samples &amp; Technical Writing</h2>
+          <p class="text-sm text-slateMuted">Selected code artifacts, mathematical simulations, and structured technical reports.</p>
+        </div>
+        <button id="toggle-add-project-btn" onclick="toggleAddProjectForm()" class="self-start sm:self-auto px-5 py-2.5 rounded-md bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition cursor-pointer">
+          + Add New Sample
+        </button>
+      </div>
+
+      <!-- Collapsible Add New Sample Form (Persists to localStorage) -->
+      <div id="add-project-panel" class="hidden bg-white border border-cream-300 border-l-4 border-l-gold-500 rounded-md p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-navy-900">Add Work Sample to Portfolio</h3>
+          <span class="text-xs font-mono text-slateMuted">Saved locally in browser</span>
+        </div>
+        <form id="add-project-form" onsubmit="handleAddProject(event)" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="proj-title" class="block text-sm font-semibold text-navy-900 mb-1">Project / Paper Title *</label>
+              <input type="text" id="proj-title" required placeholder="e.g., Naive Bayes Spam Classifier" class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm focus:outline-none focus:border-navy-900" />
+            </div>
+            <div>
+              <label for="proj-category" class="block text-sm font-semibold text-navy-900 mb-1">Category *</label>
+              <select id="proj-category" required class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm bg-white focus:outline-none focus:border-navy-900">
+                <option value="Software Engineering (C++)">C++ &amp; OOP</option>
+                <option value="Scientific Computing">Scientific Computing</option>
+                <option value="Mathematics for AI">Mathematics for AI</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="proj-stack" class="block text-sm font-semibold text-navy-900 mb-1">Technologies / Tools Used *</label>
+              <input type="text" id="proj-stack" required placeholder="e.g., Python, NumPy, Scikit-Learn" class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm focus:outline-none focus:border-navy-900" />
+            </div>
+            <div>
+              <label for="proj-repo" class="block text-sm font-semibold text-navy-900 mb-1">Repository or Document Link (Optional)</label>
+              <input type="url" id="proj-repo" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm focus:outline-none focus:border-navy-900" />
+            </div>
+          </div>
+
+          <div>
+            <label for="proj-desc" class="block text-sm font-semibold text-navy-900 mb-1">Description *</label>
+            <textarea id="proj-desc" rows="3" required placeholder="Summarize the problem solved and methodology used..." class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm focus:outline-none focus:border-navy-900"></textarea>
+          </div>
+
+          <div>
+            <label for="proj-outcome" class="block text-sm font-semibold text-navy-900 mb-1">Key Outcome / Result</label>
+            <input type="text" id="proj-outcome" placeholder="e.g., Achieved 94% validation accuracy on test set." class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm focus:outline-none focus:border-navy-900" />
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded-md bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition cursor-pointer">
+              Save to Portfolio
+            </button>
+            <button type="button" onclick="toggleAddProjectForm()" class="px-4 py-2.5 rounded-md bg-cream-200 hover:bg-cream-300 text-navy-900 text-sm font-semibold transition cursor-pointer">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="filter-bar" class="flex flex-wrap gap-2">
+          <button onclick="setProjectFilter('all')" data-filter="all" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-cream-300 bg-navy-900 text-white cursor-pointer transition">
+            All Samples
+          </button>
+          <button onclick="setProjectFilter('Software Engineering (C++)')" data-filter="Software Engineering (C++)" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-cream-300 bg-white text-navy-900 hover:bg-cream-200 cursor-pointer transition">
+            C++ &amp; OOP
+          </button>
+          <button onclick="setProjectFilter('Scientific Computing')" data-filter="Scientific Computing" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-cream-300 bg-white text-navy-900 hover:bg-cream-200 cursor-pointer transition">
+            Scientific Computing
+          </button>
+          <button onclick="setProjectFilter('Mathematics for AI')" data-filter="Mathematics for AI" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-cream-300 bg-white text-navy-900 hover:bg-cream-200 cursor-pointer transition">
+            Mathematics for AI
+          </button>
+        </div>
+        <button onclick="resetProjectsToDefault()" class="text-xs text-slateMuted hover:text-navy-900 underline cursor-pointer">
+          Reset Default Samples
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="work-samples-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: AWARDS & REFERENCE LETTERS
+         ========================================================= -->
+    <section id="view-awards" class="page-view hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-navy-900">Awards, Honors &amp; Reference Letters</h2>
+        <p class="text-sm text-slateMuted">Verified academic recognitions and faculty/supervisor references available for employer review.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Academic Honors & Distinctions -->
+        <div class="bg-white border border-cream-300 border-l-4 border-l-gold-500 rounded-md p-6 space-y-4">
+          <h3 class="text-lg font-bold text-navy-900">Academic Honors &amp; Distinctions</h3>
+          <ul class="list-disc pl-5 space-y-3.5 text-sm sm:text-[0.95rem] text-navy-900">
+            <li>
+              <strong>Merit Admission &mdash; BS Artificial Intelligence (2026)</strong><br />
+              <span class="text-slateMuted">Admitted on merit to the Department of Computer Science / Artificial Intelligence at the University of Engineering and Technology (UET), Lahore.</span>
+            </li>
+            <li>
+              <strong>Higher Secondary Academic Excellence</strong><br />
+              <span class="text-slateMuted">Demonstrated strong quantitative performance in Pre-Engineering Mathematics and Physics coursework prior to undergraduate enrollment.</span>
+            </li>
+            <li>
+              <strong>Active Departmental Computing &amp; AI Society Participant</strong><br />
+              <span class="text-slateMuted">Engaged in peer C++/Python coding workshops, algorithmic problem-solving drills, and technical seminars at UET Lahore.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Reference Letters & Endorsements -->
+        <div class="bg-white border border-cream-300 border-l-4 border-l-gold-500 rounded-md p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-navy-900">Reference Letters &amp; Endorsements</h3>
+            <div class="bg-cream-50 border border-cream-200 rounded p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-navy-900 text-sm sm:text-base">Faculty Academic Reference</h4>
+                <span class="px-2 py-0.5 rounded text-xs font-mono bg-cream-200 text-navy-900">UET Lahore</span>
+              </div>
+              <p class="text-xs text-slateMuted">Department of Computer Science / Artificial Intelligence</p>
+              <blockquote class="text-sm italic text-navy-900 leading-relaxed pt-1">
+                &ldquo;M. Hassan demonstrates consistent analytical discipline in foundational programming and mathematical coursework,
+                approaching complex derivations and C++ software design with precision.&rdquo;
+              </blockquote>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slateMuted pt-3 border-t border-cream-200">
+            Formal signed reference letters and academic transcripts are available upon verified employer request via
+            <a href="mailto:m.hassan.sgi@gmail.com" class="text-navy-900 font-semibold underline">m.hassan.sgi@gmail.com</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 5: CONTACT (Privacy-First + Admin Message Drawer)
+         ========================================================= -->
+    <section id="view-contact" class="page-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Contact &amp; Inquiries</h2>
+          <p class="text-sm text-slateMuted">Reach out regarding internships, research collaboration, or software/AI projects.</p>
+        </div>
+        <button onclick="toggleAdminDrawer()" class="self-start sm:self-auto px-4 py-2 rounded-md bg-cream-200 hover:bg-cream-300 text-navy-900 border border-cream-300 text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2">
+          <span>View Received Messages (Admin)</span>
+          <span id="msg-count-badge" class="px-2 py-0.5 rounded-full text-xs font-mono bg-navy-900 text-white">0</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- Left Column: Privacy-First Direct Electronic Contact -->
+        <div class="md:col-span-5 bg-white border border-cream-300 border-l-4 border-l-gold-500 rounded-md p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-navy-900">Direct Electronic Contact</h3>
+            <p class="text-sm text-navy-800 leading-relaxed">
+              In accordance with online privacy and e-portfolio security best practices, personal residential address and telephone numbers are omitted.
+              You may contact me directly via email:
+            </p>
+            <div class="p-3.5 rounded bg-cream-100 border border-cream-300 flex items-center justify-between gap-2">
+              <a href="mailto:m.hassan.sgi@gmail.com" class="text-sm sm:text-base font-bold text-navy-900 underline break-all">
+                m.hassan.sgi@gmail.com
+              </a>
+              <button onclick="copyEmailAddress()" class="px-2.5 py-1 rounded bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold shrink-0 cursor-pointer">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-cream-200 space-y-1 text-sm">
+            <h4 class="font-bold text-navy-900">Academic Affiliation</h4>
+            <p class="font-semibold text-navy-900">M. Hassan</p>
+            <p class="text-slateMuted">BS Artificial Intelligence (2nd Semester)</p>
+            <p class="text-slateMuted">University of Engineering and Technology (UET), Lahore</p>
+          </div>
+        </div>
+
+        <!-- Right Column: Working Contact Inquiry Form -->
+        <div class="md:col-span-7 bg-white border border-cream-300 rounded-md p-6">
+          <h3 class="text-lg font-bold text-navy-900 mb-4">Send a Message</h3>
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-sm font-semibold text-navy-900 mb-1">Your Name *</label>
+                <input type="text" id="sender-name" required placeholder="Recruiter or Faculty Name" class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm focus:outline-none focus:border-navy-900" />
+              </div>
+              <div>
+                <label for="sender-email" class="block text-sm font-semibold text-navy-900 mb-1">Your Email *</label>
+                <input type="email" id="sender-email" required placeholder="name@organization.com" class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm focus:outline-none focus:border-navy-900" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-org" class="block text-sm font-semibold text-navy-900 mb-1">Company / University</label>
+                <input type="text" id="sender-org" placeholder="e.g., UET Lahore / Tech Organization" class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm focus:outline-none focus:border-navy-900" />
+              </div>
+              <div>
+                <label for="sender-subject" class="block text-sm font-semibold text-navy-900 mb-1">Subject</label>
+                <input type="text" id="sender-subject" placeholder="Internship Opportunity / Project" class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm focus:outline-none focus:border-navy-900" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-message" class="block text-sm font-semibold text-navy-900 mb-1">Message *</label>
+              <textarea id="sender-message" rows="4" required placeholder="Write your message here..." class="w-full px-3.5 py-2.5 rounded border border-cream-300 text-sm focus:outline-none focus:border-navy-900"></textarea>
+            </div>
+
+            <button type="submit" class="px-6 py-2.5 rounded-md bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition cursor-pointer">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Admin Drawer for Inspecting Saved Contact Submissions -->
+  <div id="admin-drawer-backdrop" onclick="toggleAdminDrawer()" class="hidden fixed inset-0 z-40 bg-navy-950/50 backdrop-blur-xs no-print"></div>
+  <aside id="admin-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-cream-300 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col no-print">
+    <div class="p-5 border-b border-cream-300 bg-cream-50 flex items-center justify-between">
+      <div>
+        <h3 class="text-base font-bold text-navy-900">Received Inquiries (Admin View)</h3>
+        <p class="text-xs text-slateMuted">Stored in localStorage (Simulates MySQL messages table)</p>
+      </div>
+      <button onclick="toggleAdminDrawer()" aria-label="Close drawer" class="w-8 h-8 rounded bg-cream-200 hover:bg-cream-300 text-navy-900 font-bold cursor-pointer">
+        &times;
+      </button>
+    </div>
+
+    <div id="admin-messages-list" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="p-4 border-t border-cream-300 bg-cream-50 flex items-center justify-between">
+      <button onclick="clearAllMessages()" class="text-xs font-semibold text-red-700 hover:underline cursor-pointer">
+        Clear All Messages
+      </button>
+      <button onclick="toggleAdminDrawer()" class="px-4 py-1.5 rounded bg-navy-900 text-white text-xs font-semibold cursor-pointer">
+        Done
+      </button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-cream-300 py-5 text-sm text-slateMuted no-print">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>&copy; 2026 M. Hassan &mdash; BSAI, UET Lahore.</p>
+      <p>
+        Direct Email: <a href="mailto:m.hassan.sgi@gmail.com" class="text-navy-900 font-semibold hover:underline">m.hassan.sgi@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Multi-Page & LocalStorage Logic -->
+  <script>
+    const STORAGE_KEYS = {
+      PROJECTS: 'mhassan_portfolio_projects_v1',
+      MESSAGES: 'mhassan_portfolio_messages_v1'
+    };
+
+    const DEFAULT_PROJECTS = [
+      {
+        id: 'proj-1',
+        title: 'Object-Oriented University Course & Grade Engine',
+        category: 'Software Engineering (C++)',
+        tech_stack: 'C++17, OOP, File I/O, STL',
+        description: 'Designed a modular console application implementing classes, destructors, enumerations, and file persistence to manage semester credit hours and GPA calculations.',
+        outcome: 'Eliminated manual GPA calculation errors and demonstrated memory-safe resource cleanup.',
+        repo_url: 'https://github.com/mhassan-ai/cpp-grade-engine',
+        created_at: '2026-11-15'
+      },
+      {
+        id: 'proj-2',
+        title: 'Acoustic Wave & Simple Harmonic Motion Simulator',
+        category: 'Scientific Computing',
+        tech_stack: 'Python, NumPy, Matplotlib',
+        description: 'Built numerical simulations modeling wave propagation, sound pressure amplitude, and simple pendulum kinematics from university physics coursework.',
+        outcome: 'Visualized phase shifts and damping behavior across varying boundary conditions.',
+        repo_url: 'https://github.com/mhassan-ai/physics-wave-sim',
+        created_at: '2026-10-28'
+      },
+      {
+        id: 'proj-3',
+        title: 'Linear Algebra Matrix & Eigenvalue Solver',
+        category: 'Mathematics for AI',
+        tech_stack: 'Python, NumPy',
+        description: 'Implemented Gaussian elimination, matrix transformations, and vector projection routines from scratch to understand the mathematical backbone of neural networks.',
+        outcome: 'Verified numerical accuracy against standard scientific libraries on multi-variable systems.',
+        repo_url: 'https://github.com/mhassan-ai/linalg-ai-foundations',
+        created_at: '2026-12-02'
+      }
+    ];
+
+    let projects = [];
+    let messages = [];
+    let activeFilter = 'all';
+
+    // Initialize state safely from localStorage
+    function initState() {
+      try {
+        const savedProjects = localStorage.getItem(STORAGE_KEYS.PROJECTS);
+        projects = savedProjects ? JSON.parse(savedProjects) : [...DEFAULT_PROJECTS];
+        if (!savedProjects) {
+          localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projects));
+        }
+      } catch (err) {
+        projects = [...DEFAULT_PROJECTS];
+      }
+
+      try {
+        const savedMessages = localStorage.getItem(STORAGE_KEYS.MESSAGES);
+        messages = savedMessages ? JSON.parse(savedMessages) : [];
+      } catch (err) {
+        messages = [];
+      }
+    }
+
+    function saveProjects() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projects));
+      } catch (err) {
+        console.warn('Could not save projects:', err);
+      }
+    }
+
+    function saveMessages() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MESSAGES, JSON.stringify(messages));
+      } catch (err) {
+        console.warn('Could not save messages:', err);
+      }
+    }
+
+    // Toast feedback banner (never uses alert())
+    function showToast(text, type = 'success') {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      const styleClass = type === 'error'
+        ? 'bg-red-800 text-white border-red-600'
+        : 'bg-navy-900 text-white border-gold-500';
+      el.className = `pointer-events-auto px-4 py-3 rounded shadow-lg border-l-4 text-xs sm:text-sm font-medium transition-all duration-300 opacity-0 translate-y-2 ${styleClass}`;
+      el.textContent = text;
+      box.appendChild(el);
+
+      requestAnimationFrame(() => {
+        el.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    // Multi-page Hash Router
+    const VALID_PAGES = ['home', 'resume', 'work-samples', 'awards', 'contact'];
+
+    function navigateTo(pageId, updateHash = true) {
+      const target = VALID_PAGES.includes(pageId) ? pageId : 'home';
+
+      // Hide all page views and show active view
+      document.querySelectorAll('.page-view').forEach((section) => {
+        section.classList.add('hidden');
+      });
+      const activeSection = document.getElementById(`view-${target}`);
+      if (activeSection) {
+        activeSection.classList.remove('hidden');
+      }
+
+      // Highlight active navigation link
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const isCurrent = link.getAttribute('data-nav') === target;
+        if (isCurrent) {
+          link.classList.add('bg-navy-900', 'text-white');
+          link.classList.remove('text-navy-900', 'hover:bg-cream-200');
+        } else {
+          link.classList.remove('bg-navy-900', 'text-white');
+          link.classList.add('text-navy-900', 'hover:bg-cream-200');
+        }
+      });
+
+      if (updateHash && window.location.hash !== `#${target}`) {
+        history.pushState(null, '', `#${target}`);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hashPage = window.location.hash.replace('#', '');
+      navigateTo(hashPage || 'home', false);
+    });
+
+    // Escape HTML to prevent XSS when rendering user inputs
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+
+    // Render Home Featured Samples & Work Samples Grid
+    function renderProjects() {
+      // 1. Featured 2 on Home page
+      const homeGrid = document.getElementById('home-featured-grid');
+      if (homeGrid) {
+        const featured = projects.slice(0, 2);
+        homeGrid.innerHTML = featured.map((p) => `
+          <article class="bg-white border border-cream-300 rounded-md p-6 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded text-xs font-bold bg-cream-200 text-navy-900">
+                ${escapeHTML(p.category)}
+              </span>
+              <h4 class="text-base sm:text-lg font-bold text-navy-900">${escapeHTML(p.title)}</h4>
+              <p class="text-sm text-navy-800 leading-relaxed">${escapeHTML(p.description)}</p>
+            </div>
+            <p class="text-xs text-slateMuted pt-2 border-t border-cream-200">
+              <strong class="text-navy-900">Tools:</strong> ${escapeHTML(p.tech_stack)}
+            </p>
+          </article>
+        `).join('');
+      }
+
+      // 2. Filtered Work Samples Grid
+      const samplesGrid = document.getElementById('work-samples-grid');
+      if (samplesGrid) {
+        const filtered = activeFilter === 'all'
+          ? projects
+          : projects.filter((p) => p.category === activeFilter);
+
+        if (filtered.length === 0) {
+          samplesGrid.innerHTML = `
+            <div class="col-span-full bg-white border border-cream-300 rounded-md p-8 text-center text-sm text-slateMuted">
+              No work samples found in this category yet. Click <strong>+ Add New Sample</strong> above to add one.
+            </div>
+          `;
+          return;
+        }
+
+        samplesGrid.innerHTML = filtered.map((p) => `
+          <article class="bg-white border border-cream-300 rounded-md p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block px-2.5 py-0.5 rounded text-xs font-bold bg-cream-200 text-navy-900">
+                  ${escapeHTML(p.category)}
+                </span>
+                <span class="text-xs font-mono text-slateMuted">${escapeHTML(p.created_at)}</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900">${escapeHTML(p.title)}</h3>
+              <p class="text-sm text-navy-800 leading-relaxed">${escapeHTML(p.description)}</p>
+              <div class="bg-cream-100 border-l-2 border-gold-500 px-3 py-2 rounded-r text-xs sm:text-sm text-navy-900">
+                <strong>Outcome:</strong> ${escapeHTML(p.outcome)}
+              </div>
+            </div>
+            <div class="pt-3 border-t border-cream-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slateMuted"><strong class="text-navy-900">Stack:</strong> ${escapeHTML(p.tech_stack)}</span>
+              ${p.repo_url ? `<a href="${escapeHTML(p.repo_url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-navy-900 hover:text-gold-700 underline">View Source &rarr;</a>` : ''}
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    function setProjectFilter(category) {
+      activeFilter = category;
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-filter') === category;
+        btn.className = isSelected
+          ? 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-navy-900 bg-navy-900 text-white cursor-pointer transition'
+          : 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-cream-300 bg-white text-navy-900 hover:bg-cream-200 cursor-pointer transition';
+      });
+      renderProjects();
+    }
+
+    function toggleAddProjectForm() {
+      const panel = document.getElementById('add-project-panel');
+      const btn = document.getElementById('toggle-add-project-btn');
+      const isHidden = panel.classList.toggle('hidden');
+      btn.textContent = isHidden ? '+ Add New Sample' : 'Close Form';
+    }
+
+    function handleAddProject(event) {
+      event.preventDefault();
+      const title = document.getElementById('proj-title').value.trim();
+      const category = document.getElementById('proj-category').value;
+      const tech_stack = document.getElementById('proj-stack').value.trim();
+      const repo_url = document.getElementById('proj-repo').value.trim();
+      const description = document.getElementById('proj-desc').value.trim();
+      const outcome = document.getElementById('proj-outcome').value.trim() || 'Completed as part of BSAI coursework at UET Lahore.';
+
+      if (!title || !description) {
+        showToast('Please enter a project title and description.', 'error');
+        return;
+      }
+
+      const newProj = {
+        id: 'proj-' + Date.now(),
+        title,
+        category,
+        tech_stack: tech_stack || 'Python / C++',
+        description,
+        outcome,
+        repo_url,
+        created_at: new Date().toISOString().slice(0, 10)
+      };
+
+      projects.unshift(newProj);
+      saveProjects();
+      renderProjects();
+      document.getElementById('add-project-form').reset();
+      toggleAddProjectForm();
+      showToast('New work sample saved to your portfolio!');
+    }
+
+    function resetProjectsToDefault() {
+      projects = [...DEFAULT_PROJECTS];
+      saveProjects();
+      renderProjects();
+      showToast('Work samples restored to default BSAI projects.');
+    }
+
+    // Print / Save Résumé as PDF
+    function printResume() {
+      showToast('Opening print dialog — choose "Save as PDF" to export.');
+      setTimeout(() => window.print(), 250);
+    }
+
+    // Copy Email using execCommand for iframe compatibility
+    function copyEmailAddress() {
+      const email = 'm.hassan.sgi@gmail.com';
+      const temp = document.createElement('textarea');
+      temp.value = email;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied m.hassan.sgi@gmail.com to clipboard.');
+      } catch (err) {
+        showToast('Unable to copy automatically.', 'error');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Contact Form Submission & Admin Drawer
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const organization = document.getElementById('sender-org').value.trim();
+      const subject = document.getElementById('sender-subject').value.trim() || 'Portfolio Inquiry';
+      const message = document.getElementById('sender-message').value.trim();
+
+      if (!name || !email || !message) {
+        showToast('Name, email, and message are required.', 'error');
+        return;
+      }
+
+      const entry = {
+        id: 'msg-' + Date.now(),
+        sender_name: name,
+        sender_email: email,
+        organization,
+        subject,
+        message,
+        submitted_at: new Date().toLocaleString()
+      };
+
+      messages.unshift(entry);
+      saveMessages();
+      renderMessages();
+      document.getElementById('contact-form').reset();
+      showToast('Thank you! Your inquiry has been recorded.');
+    }
+
+    function renderMessages() {
+      const badge = document.getElementById('msg-count-badge');
+      const list = document.getElementById('admin-messages-list');
+      if (badge) badge.textContent = messages.length;
+      if (!list) return;
+
+      if (messages.length === 0) {
+        list.innerHTML = `
+          <div class="p-6 text-center text-sm text-slateMuted bg-cream-50 rounded border border-cream-200">
+            No inquiries received yet. Submit a test message using the Contact form to inspect it here.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = messages.map((m) => `
+        <div class="p-4 rounded border border-cream-300 border-l-4 border-l-gold-500 bg-cream-50 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <strong class="text-sm text-navy-900">${escapeHTML(m.subject)}</strong>
+            <span class="text-[11px] font-mono text-slateMuted shrink-0">${escapeHTML(m.submitted_at)}</span>
+          </div>
+          <p class="text-xs text-slateMuted">
+            From: <strong class="text-navy-900">${escapeHTML(m.sender_name)}</strong> (${escapeHTML(m.sender_email)})
+            ${m.organization ? ` &bull; ${escapeHTML(m.organization)}` : ''}
+          </p>
+          <p class="text-sm text-navy-900 pt-1 whitespace-pre-line">${escapeHTML(m.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleAdminDrawer() {
+      const drawer = document.getElementById('admin-drawer');
+      const backdrop = document.getElementById('admin-drawer-backdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (isClosed) {
+        renderMessages();
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function clearAllMessages() {
+      messages = [];
+      saveMessages();
+      renderMessages();
+      showToast('All stored messages cleared.');
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initState();
+      renderProjects();
+      renderMessages();
+      const initialPage = window.location.hash.replace('#', '') || 'home';
+      navigateTo(initialPage, false);
+    });
+  </script>
+</body>
+</html>
